@@ -1,0 +1,7 @@
+<h2>All Questions</h2>
+
+{% for q in questions %}
+<p>
+<b>{{ q.qno }}.</b> {{ q.qname }} ({{ q.subject }})
+</p>
+{% endfor %}

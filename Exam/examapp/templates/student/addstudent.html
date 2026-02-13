@@ -1,0 +1,9 @@
+<h2>Add Student</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    Name: <input type="text" name="name"><br>
+    Email: <input type="email" name="email"><br>
+    Mobile: <input type="number" name="mobile"><br>
+    <button>Add</button>
+</form>

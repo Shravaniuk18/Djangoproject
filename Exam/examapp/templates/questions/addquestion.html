@@ -1,0 +1,14 @@
+<h2>Add Question</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    Q No: <input type="number" name="qno"><br>
+    Question: <input type="text" name="qname"><br>
+    Option 1: <input type="text" name="op1"><br>
+    Option 2: <input type="text" name="op2"><br>
+    Option 3: <input type="text" name="op3"><br>
+    Option 4: <input type="text" name="op4"><br>
+    Correct Answer: <input type="text" name="corr_ans"><br>
+    Subject: <input type="text" name="subject"><br>
+    <button>Add Question</button>
+</form>

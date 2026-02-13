@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+</head>
+<body>
+
+<h2>Student Registration</h2>
+
+<form method="POST" action="/registerstudent/">
+    {% csrf_token %}
+    Name: <input type="text" name="name"><br>
+    Email: <input type="email" name="email"><br>
+    Mobile: <input type="number" name="mobile"><br>
+    <button type="submit">Register</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Start Test</title>
+</head>
+<body>
+
+<h2>{{ subject.name }} Exam</h2>
+
+<!-- TIMER DISPLAY -->
+<p><b>Time Left:</b> <span id="timer"></span></p>
+
+<form method="POST" id="testForm">
+    {% csrf_token %}
+
+    {% for q in questions %}
+        <p><b>{{ forloop.counter }}. {{ q.qname }}</b></p>
+
+        <input type="radio" name="{{ q.id }}" value="A"> {{ q.op1 }}<br>
+        <input type="radio" name="{{ q.id }}" value="B"> {{ q.op2 }}<br>
+        <input type="radio" name="{{ q.id }}" value="C"> {{ q.op3 }}<br>
+        <input type="radio" name="{{ q.id }}" value="D"> {{ q.op4 }}<br>
+
+        <hr>
+    {% endfor %}
+
+    <button type="submit">Submit Exam</button>
+</form>
+
+<!-- TIMER SCRIPT -->
+<script>
+<p id="timer" data-duration="{{ duration }}"></p>
+let time = document.getElementById("timer").dataset.duration * 60;
+
+
+let timerInterval = setInterval(function () {
+    let min = Math.floor(time / 60);
+    let sec = time % 60;
+
+    document.getElementById("timer").innerHTML =
+        min + ":" + (sec < 10 ? "0" + sec : sec);
+
+    time--;
+
+    if (time < 0) {
+        clearInterval(timerInterval);
+        alert("Time Over! Submitting test.");
+        document.getElementById("testForm").submit();
+    }
+}, 1000);
+</script>
+
+</body>
+</html>

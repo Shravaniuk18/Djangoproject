@@ -1,0 +1,8 @@
+<h2>Add Result</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    Student ID: <input type="number" name="sid"><br>
+    Marks: <input type="number" name="marks"><br>
+    <button>Save</button>
+</form>
